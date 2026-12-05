@@ -107,11 +107,6 @@
       "source": "source_xacro/so101/so101_materials.xacro",
       "destination": "urdf/so101/so101_materials.xacro",
       "sha256": "29e07e4e945da5a209955a90828ea370ef4a7e7215f3623d642bd1b02b409f4e"
-    },
-    {
-      "source": "SOURCE.md",
-      "destination": "docs/SOURCE.md",
-      "sha256": "44c8eb031ec93ee129c2b79618b7b284c812bd45b2d414b8ed4937e406f3857d"
     }
   ]
 }

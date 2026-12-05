@@ -49,9 +49,7 @@ KEY_CTRL_C = "\x03"
 SPEED_CHANGE_INTERVAL = 0.2      # [s] r/f를 누르고 있으면 이 간격으로 한 칸씩 바뀐다
 
 # 이 조작 도구들(터미널 · 키보드 창)의 자체 상한. 베이스 컨트롤러 상한과 둘 중 작은 값을 쓴다.
-# 2026-10-22 베이스 상한을 텔레오퍼레이션 화면용으로 0.23 m/s · 1.53 rad/s로 올렸지만, 이 도구들은
-# 예전 베이스 상한(0.11 · 0.1 · 0.11 m/s 중 최소 0.1, 0.75 rad/s)에서 쓰던 최고 단계(0.10 m/s · 0.58 rad/s)를
-# 그대로 쓴다. 더 빠르게 하려면 --max-linear · --max-angular로 올린다.
+# 수동 주행의 속도 상한은 --max-linear와 --max-angular로 조정한다.
 DEFAULT_MAX_LINEAR = 0.10         # [m/s]
 DEFAULT_MAX_ANGULAR = 0.75        # [rad/s]
 

@@ -1,9 +1,4 @@
-"""팔로워 팔 노드(lekiwi_follower_arm_node)를 lerobot이 든 python으로 실행한다.
-
-ROS 설정을 source한 셸에서 prefix로 lerobot_python을 붙인다. rclpy · 메시지는
-ROS 경로(PYTHONPATH)에서, lerobot · numpy 2.2는 그 python 환경에서 온다
-(2026-10-22 Pi에서 ~/lerobot060_venv로 확인). 모터 버스는 열지 않는다.
-"""
+"""Launch the follower using the configured LeRobot interpreter."""
 
 import os
 

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeKiwi 운영 기록 조회</title><link rel="stylesheet" href="./monitor.css">
+<script type="module" src="./viewer.mjs"></script></head>
+<body>
+<main class="dashboard" aria-label="기록 파일 열기">
+  <h1>LeKiwi 운영 기록 조회</h1>
+  <label for="sourceFile">제어센터에서 내보낸 운영 기록 JSON</label>
+  <input id="sourceFile" type="file" accept=".json,application/json">
+  <p id="fileState" role="status">조회할 파일을 선택하세요.</p>
+</main>
+<div id="rawApp"></div>
+</body></html>

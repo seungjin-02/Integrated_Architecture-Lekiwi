@@ -751,7 +751,7 @@ TEST(BaseControllerParameterValidationTest, RejectsIndividuallyInfeasibleAxis)
 
 TEST(BaseControllerParameterValidationTest, AcceptsRealConfigLimitsAndScalesMixedCommands)
 {
-  // 실물 설정 (2026-10-22): 바퀴 tick 3000, 몸체는 축 하나만 최대여도 바퀴 상한 안에 드는 0.23 m/s · 1.53 rad/s.
+  // 각 몸체 축의 최대 속도에서도 바퀴 명령은 설정한 상한 안에 있어야 한다.
   // 사용자가 바란 0.3 m/s · 90°/s는 바퀴 상한을 넘어 검사에 걸린다
   lekiwi_base_controller::BaseControllerParameters params;
   params.kinematics_frame_x = 0.007587843843;

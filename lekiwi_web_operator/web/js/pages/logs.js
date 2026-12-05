@@ -1,4 +1,4 @@
-// 로그: 웹에서 켠 기능의 실시간 출력 (마지막 1000줄, 맨 아래 따라가기) (SPEC §11-7)
+// 로그: 웹에서 켠 기능의 실시간 출력 (마지막 1000줄, 맨 아래 따라가기)
 
 import { processBadge, putHtml, refs } from '../format.js';
 

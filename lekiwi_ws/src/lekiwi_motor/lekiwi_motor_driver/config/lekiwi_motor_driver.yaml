@@ -39,7 +39,6 @@ lekiwi_motor_driver_node:
     wheel_ids: [7, 8, 9]            # 쓰기를 허용하는 모터. motor_ids 안에 있어야 한다
     speed_tick_scale: 651.8986469044033   # [tick/s per rad/s] = 4096 / 2π
     # [tick/s] Goal_Speed 크기 상한 (약 4.60 rad/s). STS3215 · LeRobot 상한(max_raw 3000)과 같다.
-    # 2026-10-22: 사용자 요청 0.3 m/s · 90°/s를 위해 올렸다. 베이스 컨트롤러는 이 상한에 맞춰 0.23 m/s · 1.53 rad/s(88°/s)까지 쓴다.
     # 베이스 컨트롤러 max_wheel_speed(= 3000 / speed_tick_scale)와 짝으로 맞춘다.
     speed_tick_limit: 3000
     wheel_command_timeout: 0.5      # [s] 바퀴 명령이 끊기면 속도 0
@@ -55,7 +54,7 @@ lekiwi_motor_driver_node:
     arm_ids: [1, 2, 3, 4, 5, 6]     # 쓰기를 허용하는 팔 모터. motor_ids 안에 있고 wheel_ids와 겹치지 않아야 한다
     # [tick] 목표는 그 모터의 마지막 Present_Position ± 이 값 안으로 자른다 (1024 = 90°).
     # 깨진 값 · 잘못된 발행자가 한 명령으로 팔을 반 바퀴 넘게 돌리지 못하게 한다. 팔로워는 따라가는 중 목표를 그대로 보내므로
-    # 빠른 리더(약 435°/s)를 서보가 뒤따라오는 차이(약 90°)보다 작으면 원격 조작이 느려진다 (2026-10-22 lekiwi04, 예전 200)
+    # 빠른 리더(약 435°/s)를 서보가 뒤따라오는 차이(약 90°)보다 작으면 원격 조작이 느려진다
     arm_max_goal_offset_ticks: 1024
     arm_command_topic: lekiwi/motor/arm_command       # lekiwi_msgs/ArmCommand, Goal_Position [tick]
     arm_torque_service: lekiwi/motor/arm_torque       # std_srvs/SetBool, 팔 ID에만 Torque_Enable

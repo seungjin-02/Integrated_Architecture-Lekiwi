@@ -82,8 +82,7 @@ BASE_PARAMETERS: Final[tuple[str, ...]] = (
 	'wheel_radius', 'base_radius', 'kinematics_frame_x', 'kinematics_frame_y',
 	'kinematics_frame_yaw', 'wheel_ids', 'wheel_directions')
 STATUS_PERIOD_S: Final[float] = 1.0
-# [s] ZMQ 클라이언트도 세션도 없을 때 주 타이머 주기. rclpy 타이머 한 번이 Pi 에서 비싸다 (30 Hz 로 놀면 한 코어의
-# 약 20~25%, lekiwi01 실측 2026-10-26). 클라이언트가 붙으면 (모니터 이벤트) 바로 max_loop_freq_hz 로 돌아간다
+# [s] ZMQ 클라이언트가 없을 때의 타이머 주기.
 IDLE_PERIOD_S: Final[float] = 0.2
 # [s] 베이스 파라미터 요청에 이만큼 답이 없으면 (그사이 컨트롤러가 사라짐 등) 버리고 다시 묻는다
 BASE_REQUEST_TIMEOUT_S: Final[float] = 3.0
@@ -151,7 +150,6 @@ class ZmqHostNode(Node):
 		# ── 4) Subscriber / Publisher / Client ────────────
 		# 팔로워 발행과 같은 QoS (reliable, 깊이 10)
 		# 상태 · 팔로워 상태 (각 30 Hz) · 카메라는 클라이언트나 세션이 있을 때만 구독한다 (_sync_data_subscriptions).
-		# rclpy 는 메시지마다 CPU 를 쓴다 — 늘 받으면 놀 때도 Pi 한 코어의 10 % 넘게 쓴다 (lekiwi01 실측 2026-10-26)
 		self._data_subs: list[Any] = []
 		self.create_subscription(Bool, MOTOR_READY_TOPIC, self.motor_ready_callback, LATCHED_QOS)
 		self.create_subscription(Bool, ARM_READY_TOPIC, self.arm_ready_callback, LATCHED_QOS)

@@ -102,7 +102,6 @@ class TestParser(unittest.TestCase):
 				build_parser().parse_args(["--yes-i-confirm-motion", "--release-timeout", bad])
 
 	def test_speed_caps_keep_the_old_top_speed_by_default(self):
-		# 2026-10-22 베이스 상한은 0.23 m/s · 1.53 rad/s지만, 이 도구는 기본으로 예전 최고 단계(0.10 m/s)를 쓴다
 		args = build_parser().parse_args(["--yes-i-confirm-motion"])
 		self.assertEqual(cap_speed_limits((0.23, 1.53), args), (0.10, 0.75))
 		control = TerminalHoldControl(0.6, FakeClock(), *cap_speed_limits((0.23, 1.53), args))

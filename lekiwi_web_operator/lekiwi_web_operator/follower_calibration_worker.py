@@ -4,7 +4,7 @@
 (PC 에이전트 저장소 lekiwi_pc_agent/calibration.py 의 사본 = 리더와 같은 코드, lerobot 0.6.0) 가 한다. 로봇 기능 (bringup) 을 끄고 팔 토크가 꺼진 뒤에만 켠다 (버스 주인이 없게).
 
 표준 입력 (게이트웨이 → 이 프로그램), JSON 한 줄씩:
-	{"cmd": "start", "port": "/dev/ttyACM0", "calibration_path": ".../lekiwi01.json",
+	{"cmd": "start", "port": "/dev/ttyACM0", "calibration_path": ".../robot-id.json",
 	 "restore_path": ".../arm_calibration_restore.json", "restore_only": false}   처음 한 번
 	{"cmd": "middle"} · {"cmd": "finish"} · {"cmd": "cancel"}
 표준 출력 (이 프로그램 → 게이트웨이), JSON 한 줄씩:

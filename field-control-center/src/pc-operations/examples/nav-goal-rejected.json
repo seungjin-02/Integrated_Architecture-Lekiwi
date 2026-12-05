@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "schema_version": 1,
+      "event_id": "example-1",
+      "run_id": "example-run",
+      "sequence": 1,
+      "source": "example",
+      "occurred_at": "2000-01-01T00:00:01Z",
+      "observed_at": "2000-01-01T00:00:01Z",
+      "stage": "process.navigation",
+      "outcome": "running",
+      "payload": {
+        "severity": "info"
+      }
+    },
+    {
+      "schema_version": 1,
+      "event_id": "example-2",
+      "run_id": "example-run",
+      "sequence": 2,
+      "source": "example",
+      "occurred_at": "2000-01-01T00:00:02Z",
+      "observed_at": "2000-01-01T00:00:02Z",
+      "stage": "navigation.request",
+      "outcome": "requested",
+      "payload": {
+        "severity": "info"
+      },
+      "operation_id": "example-goal"
+    },
+    {
+      "schema_version": 1,
+      "event_id": "example-3",
+      "run_id": "example-run",
+      "sequence": 3,
+      "source": "example",
+      "occurred_at": "2000-01-01T00:00:03Z",
+      "observed_at": "2000-01-01T00:00:03Z",
+      "stage": "navigation.state",
+      "outcome": "rejected",
+      "payload": {
+        "severity": "warn"
+      },
+      "operation_id": "example-goal"
+    },
+    {
+      "schema_version": 1,
+      "event_id": "example-4",
+      "run_id": "example-run",
+      "sequence": 4,
+      "source": "example",
+      "occurred_at": "2000-01-01T00:00:04Z",
+      "observed_at": "2000-01-01T00:00:04Z",
+      "stage": "process.navigation",
+      "outcome": "stopped",
+      "payload": {
+        "severity": "info"
+      }
+    }
+  ]
+}

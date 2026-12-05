@@ -1,5 +1,4 @@
 // 지도 작성: 시작 · 끄기 · 실시간 지도(지도 + 스캔 + 로봇) · 자동 주행 맵 생성 · 조작 패드 축소판 · 지도 저장
-// (SPEC §11-3, 자동 주행 맵 생성 명세 §4)
 
 import {
 	DASH, badge, duration, esc, fixed, isExploring, isNum, isOn, processBadge, put, putHtml,

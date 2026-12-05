@@ -1,10 +1,4 @@
-"""follower_logic 시험. ROS 없이 돈다.
-
-ArmConverter 시험은 lerobot이 있을 때만 돈다 (없으면 건너뛴다):
-	/home/<user>/miniconda3/envs/lerobot060/bin/python -m pytest test
-FollowerController · FollowerArmLogic · base_velocity 시험은 시스템 python(colcon test)에서도 돈다
-(변환은 lerobot 공식을 그대로 쓴 FakeConverter). base_velocity를 lerobot 함수와 맞춰 보는 시험은 lerobot이 있을 때만.
-"""
+"""Hardware-free follower tests. LeRobot integration checks require the optional dependency."""
 
 import array
 import json
@@ -40,8 +34,7 @@ from lekiwi_lerobot.follower_logic import (
 	wheel_raw_to_body,
 )
 
-# lekiwi04 보정 사본 (2026-10-22 로봇에서 가져온 것)
-CALIBRATION = Path(__file__).resolve().parent / 'data' / 'lekiwi04.json'
+CALIBRATION = Path(__file__).resolve().parent / 'data' / 'sample-arm.json'
 MAX_TICK = 4095   # lerobot DEGREES 계산의 분모 (해상도 4096 - 1)
 PERIOD = 1.0 / 30.0
 BODY_JOINTS = tuple(name for name in ARM_JOINTS if name != GRIPPER)
@@ -75,7 +68,6 @@ def test_to_units_matches_plain_formula(converter: ArmConverter) -> None:
 	ranges = calibration_ranges()
 	for name in ARM_JOINTS:
 		range_min, range_max = ranges[name]
-		# 범위 밖 (접은 자세 팔꿈치 3190 > 3094) · 모터 끝까지 본다
 		for tick in (0, range_min, (range_min + range_max) // 2, range_max,
 				3190, MAX_TICK):
 			assert converter.to_units({name: tick})[name] == pytest.approx(
@@ -92,9 +84,9 @@ def test_round_trip_is_exact_over_whole_range(converter: ArmConverter) -> None:
 def test_limits_and_units_per_degree(converter: ArmConverter) -> None:
 	ranges = calibration_ranges()
 	assert converter.limits['arm_shoulder_pan'] == pytest.approx(
-		(-120.615, 120.615), abs=1e-3)
+		(-108.0, 108.0), abs=1e-3)
 	assert converter.limits['arm_elbow_flex'] == pytest.approx(
-		(-97.231, 97.231), abs=1e-3)
+		(-96.0, 96.0), abs=1e-3)
 	assert converter.limits['arm_wrist_roll'] == pytest.approx(
 		(-180.0, 180.0), abs=1e-9)
 	assert converter.limits[GRIPPER] == (0.0, 100.0)
@@ -156,7 +148,7 @@ def test_other_lerobot_version_raises(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 # ── FollowerController (lerobot 없이) ───────────────────
-# lekiwi04 보정 범위 · 그리퍼 0~100 단위 (ArmConverter 값을 반올림)
+# 제어기 경계 테스트에 사용하는 관절 범위.
 LIMITS = {
 	'arm_shoulder_pan': (-120.6, 120.6),
 	'arm_shoulder_lift': (-106.1, 106.1),
@@ -165,7 +157,7 @@ LIMITS = {
 	'arm_wrist_roll': (-180.0, 180.0),
 	GRIPPER: (0.0, 100.0),
 }
-GRIPPER_SCALE = 0.7   # lekiwi04 약 0.704 단위/°
+GRIPPER_SCALE = 0.7
 SCALES = {name: 1.0 for name in BODY_JOINTS} | {GRIPPER: GRIPPER_SCALE}
 ZERO = {name: 0.0 for name in ARM_JOINTS}
 STEP = 10.0   # max_step_deg 기본값
@@ -401,7 +393,7 @@ def test_goal_is_clipped_to_calibration_limits() -> None:
 
 
 def test_out_of_range_start_comes_inside_without_jump() -> None:
-	# lekiwi04 접은 자세: 팔꿈치 105.7° (보정 범위 97.2° 밖)
+	# 보정 범위 밖에서 시작하는 팔꿈치 자세.
 	follower = pose(arm_elbow_flex=105.7)
 	controller = make_controller()
 	steps = run(controller, follower, pose(arm_elbow_flex=90.0), 0.0, 70)
@@ -610,7 +602,7 @@ def test_arm_motor_error_checks_ids_and_fault_bits() -> None:
 LATCH = '(이상이 풀린 뒤 원격 조작을 다시 시작하면 이어 갑니다)'
 
 
-def lekiwi04_calibration() -> dict[str, tuple[int, int, int]]:
+def sample_calibration() -> dict[str, tuple[int, int, int]]:
 	data = json.loads(CALIBRATION.read_text(encoding='utf-8'))
 	return {
 		name: (data[name]['homing_offset'], data[name]['range_min'],
@@ -619,8 +611,8 @@ def lekiwi04_calibration() -> dict[str, tuple[int, int, int]]:
 
 
 def registers(**changes) -> SimpleNamespace:
-	"""lekiwi04 모터를 그대로 읽은 lekiwi_msgs/ArmRegisters. changes는 필드 → {ID: 값}."""
-	calibration = lekiwi04_calibration()
+	"""합성 모터 레지스터에 지정한 필드의 변경값을 적용한다."""
+	calibration = sample_calibration()
 	fields = {
 		'ids': [ARM_IDS[name] for name in ARM_JOINTS],
 		'valid': [True] * 6,
@@ -638,36 +630,36 @@ def registers(**changes) -> SimpleNamespace:
 
 
 def test_registers_match_calibration_like_lerobot_is_calibrated() -> None:
-	calibration = lekiwi04_calibration()
-	assert compare_registers(registers(), calibration, 'lekiwi04') == (
+	calibration = sample_calibration()
+	assert compare_registers(registers(), calibration, 'sample-arm') == (
 		None, None)
 	error, warning = compare_registers(
 		registers(homing_offset={6: -470}, max_position_limit={3: 3100}),
-		calibration, 'lekiwi04')
+		calibration, 'sample-arm')
 	assert error == (
-		'보정 파일이 이 로봇의 모터와 다릅니다 (lekiwi04.json): '
-		'arm_elbow_flex range_max 모터 3100 · 파일 3094, '
-		'arm_gripper homing_offset 모터 -470 · 파일 -473')
+		'보정 파일이 이 로봇의 모터와 다릅니다 (sample-arm.json): '
+		'arm_elbow_flex range_max 모터 3100 · 파일 3140, '
+		'arm_gripper homing_offset 모터 -470 · 파일 -64')
 	assert warning is None
 	error, _ = compare_registers(
 		registers(valid={2: False}, min_position_limit={2: 0}),
-		calibration, 'lekiwi04')
-	assert error.endswith('(lekiwi04.json): arm_shoulder_lift 읽지 못함')
+		calibration, 'sample-arm')
+	assert error.endswith('(sample-arm.json): arm_shoulder_lift 읽지 못함')
 	missing = registers()
 	for field in vars(missing):
 		setattr(missing, field, getattr(missing, field)[:5])   # 그리퍼(6)가 없다
-	error, _ = compare_registers(missing, calibration, 'lekiwi04')
+	error, _ = compare_registers(missing, calibration, 'sample-arm')
 	assert error.endswith('arm_gripper 읽지 못함')
 	broken = registers()
 	broken.valid = broken.valid[:3]
-	error, _ = compare_registers(broken, calibration, 'lekiwi04')
+	error, _ = compare_registers(broken, calibration, 'sample-arm')
 	assert '길이' in error
 
 
 def test_registers_pid_difference_is_only_a_warning() -> None:
 	error, warning = compare_registers(
 		registers(p_coefficient={1: 32}, d_coefficient={6: 0}),
-		lekiwi04_calibration(), 'lekiwi04')
+		sample_calibration(), 'sample-arm')
 	assert error is None
 	assert warning == (
 		'팔 모터 PID가 lerobot LeKiwi(P 16 · I 0 · D 32)와 다릅니다: '
@@ -684,12 +676,12 @@ def test_limit_ticks_clamps_to_measured() -> None:
 
 
 def test_make_status_rounds_and_lists_warnings() -> None:
-	assert make_status(STATE_ERROR, '보정 파일이 없습니다: x', 'lekiwi04') == {
+	assert make_status(STATE_ERROR, '보정 파일이 없습니다: x', 'sample-arm') == {
 		'state': STATE_ERROR, 'reason': '보정 파일이 없습니다: x',
-		'robot_id': 'lekiwi04', 'diffs': {}, 'ramp_progress': None,
+		'robot_id': 'sample-arm', 'diffs': {}, 'ramp_progress': None,
 		'warnings': []}
 	status = make_status(
-		STATE_RAMPING, 'r', 'lekiwi04', {'arm_gripper': 1.23456}, 0.61234,
+		STATE_RAMPING, 'r', 'sample-arm', {'arm_gripper': 1.23456}, 0.61234,
 		('w',))
 	assert status['diffs'] == {'arm_gripper': 1.23}
 	assert status['ramp_progress'] == 0.612
@@ -698,13 +690,13 @@ def test_make_status_rounds_and_lists_warnings() -> None:
 
 # ── FollowerArmLogic (노드의 판단, lerobot 없이) ─────────
 class FakeConverter:
-	"""ArmConverter 대신: lekiwi04 보정에 lerobot 공식을 그대로 쓴다 (lerobot 없이)."""
+	"""ArmConverter 대신: 합성 보정값에 동일한 단위 변환을 적용한다."""
 
 	def __init__(self) -> None:
 		self.ranges = calibration_ranges()
 		self.homing_offsets = {
 			name: offset
-			for name, (offset, _, _) in lekiwi04_calibration().items()}
+			for name, (offset, _, _) in sample_calibration().items()}
 		self.limits = {}
 		self.units_per_degree = {}
 		for name, (range_min, range_max) in self.ranges.items():
@@ -761,7 +753,7 @@ def make_logic(**settings: float) -> FollowerArmLogic:
 	converter = FakeConverter()
 	controller = FollowerController(
 		converter.limits, converter.units_per_degree, **settings)
-	return FollowerArmLogic(converter, controller, 'lekiwi04', 0.5)
+	return FollowerArmLogic(converter, controller, 'sample-arm', 0.5)
 
 
 def arm_states(ticks: dict[str, int], **joints: dict) -> list[SimpleNamespace]:
@@ -1007,7 +999,7 @@ def test_registers_mismatch_is_an_error_and_pid_a_warning() -> None:
 	logic = ready_logic()
 	home_goal(logic, 0.0)
 	error, warning = logic.on_registers(registers(homing_offset={1: 0}))
-	assert error.startswith('보정 파일이 이 로봇의 모터와 다릅니다 (lekiwi04.json)')
+	assert error.startswith('보정 파일이 이 로봇의 모터와 다릅니다 (sample-arm.json)')
 	assert logic.step(0.0) is None
 	assert logic.controller.state == STATE_ERROR
 	assert logic.controller.reason == error
@@ -1021,14 +1013,14 @@ def test_registers_mismatch_is_an_error_and_pid_a_warning() -> None:
 
 
 def test_publish_clamps_out_of_range_gripper_to_measured_step() -> None:
-	# 그리퍼가 보정 범위(1970~3586) 밖 1700에 있다: lerobot은 0으로 읽는다
+	# 그리퍼가 보정 범위(1950~3550) 밖 1700에 있다: lerobot은 0으로 읽는다
 	logic = ready_logic()
 	low = HOME_TICKS | {GRIPPER: 1700}
 	assert logic.on_motor_states(0.0, arm_states(low))[GRIPPER] == 0.0
-	home_goal(logic, 0.0, arm_gripper=1970)   # 그리퍼 목표 0 (범위 끝)
+	home_goal(logic, 0.0, arm_gripper=1950)   # 그리퍼 목표 0 (범위 끝)
 	ticks = logic.step(0.0)
 	assert logic.controller.state == STATE_FOLLOWING   # 단위로는 차이가 0이다
-	assert ticks[GRIPPER] == 1700 + STEP_TICKS          # 1970으로 튀지 않는다
+	assert ticks[GRIPPER] == 1700 + STEP_TICKS          # 한 주기의 이동 제한을 지킨다
 	assert all(
 		abs(ticks[name] - low[name]) <= STEP_TICKS for name in ARM_JOINTS)
 
@@ -1053,7 +1045,7 @@ def test_logic_rejects_bad_state_timeout() -> None:
 	controller = FollowerController(
 		converter.limits, converter.units_per_degree)
 	with pytest.raises(ValueError):
-		FollowerArmLogic(converter, controller, 'lekiwi04', 0.0)
+		FollowerArmLogic(converter, controller, 'sample-arm', 0.0)
 
 
 def test_logic_confirms_the_arm_only_with_lekiwi_ids_and_matching_registers() -> None:
@@ -1136,16 +1128,16 @@ def test_base_velocity_matches_lerobot_wheel_raw_to_body() -> None:
 
 
 # ── 접은 자세 (lekiwi/arm/rest) ─────────────────────────
-REST_TICKS = [1787, 1230, 3190, 2636, 3235, 2002]   # lekiwi04 접은 자세, ID 1~6 (팔꿈치는 보정 범위 3094 밖)
+REST_TICKS = [1800, 1250, 3240, 2600, 3200, 2050]   # 3번 관절은 보정 범위 밖
 REST = dict(zip(ARM_JOINTS, REST_TICKS))
-ELBOW_MAX = calibration_ranges()['arm_elbow_flex'][1]   # 3094
+ELBOW_MAX = calibration_ranges()['arm_elbow_flex'][1]
 
 
 def rest_logic(**settings: float) -> FollowerArmLogic:
 	"""접은 자세가 있고 모터 상태 · 레지스터 · arm_ready가 다 온 판단 (t = 0, 가운데 자세)."""
 	converter = FakeConverter()
 	controller = FollowerController(converter.limits, converter.units_per_degree, **settings)
-	logic = FollowerArmLogic(converter, controller, 'lekiwi04', 0.5, REST_TICKS)
+	logic = FollowerArmLogic(converter, controller, 'sample-arm', 0.5, REST_TICKS)
 	logic.on_motor_states(0.0, arm_states(HOME_TICKS))
 	logic.on_registers(registers())
 	logic.on_arm_ready(True)
@@ -1215,12 +1207,12 @@ def test_rest_pose_ticks_must_be_six_motor_ticks() -> None:
 		[float(tick) for tick in REST_TICKS], REST_TICKS[:5] + [True], 'abcdef', 1787,
 	):
 		with pytest.raises(ValueError, match='rest_pose_ticks는'):
-			FollowerArmLogic(converter, controller, 'lekiwi04', 0.5, ticks)
+			FollowerArmLogic(converter, controller, 'sample-arm', 0.5, ticks)
 	# 비우면 접은 자세 없음 (rclpy 정수 배열은 array.array로 온다)
-	assert FollowerArmLogic(converter, controller, 'lekiwi04', 0.5, ()).rest(0.0) is not None
+	assert FollowerArmLogic(converter, controller, 'sample-arm', 0.5, ()).rest(0.0) is not None
 	# 게이트웨이 arm_profile.yaml은 지울 때 ''를 쓴다 (rcl이 뒤 파일의 []를 무시해서)
-	assert FollowerArmLogic(converter, controller, 'lekiwi04', 0.5, '').rest(0.0) is not None
-	FollowerArmLogic(converter, controller, 'lekiwi04', 0.5, array.array('q', REST_TICKS))
+	assert FollowerArmLogic(converter, controller, 'sample-arm', 0.5, '').rest(0.0) is not None
+	FollowerArmLogic(converter, controller, 'sample-arm', 0.5, array.array('q', REST_TICKS))
 	for settings in ({'rest_time_s': 0.0}, {'rest_tolerance_deg': 0.0}, {'rest_tolerance_deg': 10.0}):
 		with pytest.raises(ValueError):
 			FollowerController(converter.limits, converter.units_per_degree, **settings)
@@ -1279,7 +1271,6 @@ def test_rest_clips_the_folded_elbow_and_reports_rested_within_tolerance() -> No
 	assert logic.rest(0.0) is None
 	steps = run_logic(logic, 0.0, 100)
 	commanded = [command for _, _, command, _ in steps if command is not None]
-	# 팔꿈치는 보정 범위 끝(3094)에서 멈춘다 (접은 자세 3190은 범위 밖). 나머지는 접은 자세 그대로
 	assert max(command['arm_elbow_flex'] for command in commanded) <= ELBOW_MAX
 	assert commanded[-1] == pytest.approx(REST | {'arm_elbow_flex': ELBOW_MAX}, abs=1)
 	# 램프가 끝난 첫 주기에 rested (이상적인 모터는 다 와 있다). 그 주기에 마지막 명령을 보내고 그친다
@@ -1302,14 +1293,14 @@ def test_rest_clips_the_folded_elbow_and_reports_rested_within_tolerance() -> No
 	assert logic.controller.state == STATE_RESTED
 
 
-def test_rest_from_the_real_fold_does_not_unfold_the_elbow_to_the_range_edge() -> None:
-	# 실물 접은 자세: 팔꿈치 3190이 보정 범위(3094) 밖. 범위 끝까지 8° 펴지 않고 그 자리에 둔다
+def test_folded_elbow_outside_range_holds_position() -> None:
+	assert REST['arm_elbow_flex'] > ELBOW_MAX
 	logic = rest_logic()
 	steps = run_logic(logic, 0.0, 1, ticks=REST)
 	assert logic.rest(PERIOD) is None
 	steps = run_logic(logic, PERIOD, 40, ticks=REST)
 	commanded = [command for _, _, command, _ in steps if command is not None]
-	assert commanded and all(abs(command['arm_elbow_flex'] - 3190) <= 1 for command in commanded)
+	assert commanded and all(abs(command['arm_elbow_flex'] - REST['arm_elbow_flex']) <= 1 for command in commanded)
 	assert logic.controller.state == STATE_RESTED
 	assert logic.status()['warnings'] == []
 	# 범위 밖 반대쪽이거나 범위 안이면 범위 끝까지 간다 (위 clips 시험)

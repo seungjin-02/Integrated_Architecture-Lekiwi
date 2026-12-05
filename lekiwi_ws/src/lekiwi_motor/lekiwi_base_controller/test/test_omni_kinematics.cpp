@@ -188,7 +188,7 @@ TEST(OmniKinematicsFrameTest, ClassroomForwardUsesNewFrontDirection)
 
 TEST(OmniKinematicsFrameTest, DefaultForwardLeavesObservedRearMotorEightStationary)
 {
-  // 2026-09-21: turning only the physical rear wheel changed encoder ID 8.
+  // The default profile assigns motor ID 8 to the rear wheel.
   const lekiwi_base_controller::BaseControllerParameters params;
   const lekiwi_base_controller::OmniKinematics kinematics(
     params.wheel_radius, params.base_radius, params.max_wheel_speed,

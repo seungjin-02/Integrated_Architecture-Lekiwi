@@ -39,8 +39,4 @@ lekiwi_imu_node:
 
 # 팔로워 팔 접은 자세 (lekiwi/arm/rest, bringup을 웹에서 끌 때 먼저 접는다). 로봇마다 잰다: 팔을 접고
 # lekiwi/motor/states의 팔 position_ticks(ID 1~6 순서)를 적는다. 없으면 접은 자세 요청을 거절한다.
-# 아래는 lekiwi04 값 (4단계 실물 시험에서 다시 잰다). 쓰려면 주석을 푼다.
-# 웹 게이트웨이 보정 탭이 ~/lekiwi_ws/arm_profile.yaml에 robot_id · rest_pose_ticks를 쓰면 그 값이 여기 값을 덮는다.
-# lekiwi_follower_arm_node:
-#   ros__parameters:
-#     rest_pose_ticks: [1787, 1230, 3190, 2636, 3235, 2002]
+# 팔 보정 후 arm_profile.yaml에서 robot_id와 rest_pose_ticks를 설정한다.

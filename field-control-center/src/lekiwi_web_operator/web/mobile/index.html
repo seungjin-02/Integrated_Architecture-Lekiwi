@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101820"><title>XLeRobot 제어센터</title><link rel="icon" href="/mobile/icon.svg"><link rel="stylesheet" href="/mobile/mobile.css?v=field-1"></head>
+<body><main><header><div class="brand"><img src="/mobile/icon.svg" width="36" height="36" alt=""><div><strong>XLeRobot 제어센터</strong></div></div><span id="badge" class="badge">접속 대기</span></header>
+<div id="panel">
+<nav class="screen-tabs" aria-label="주 메뉴"><button type="button" data-screen="drive" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="6"/><path d="M12 7v10M7 12h10"/></svg><span>조종</span></button><button type="button" data-screen="record"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Z"/><path d="M9 3v16M15 5v16"/></svg><span>지도 관리</span></button><button type="button" data-screen="autonomy"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h5a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h5"/></svg><span>자율주행</span></button><button type="button" data-screen="pick-place"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20v-6l5-4 4 2m-4-2V5h5m-1 7v5m3-5v5"/><circle cx="12" cy="10" r="1"/></svg><span>픽 앤 플레이스</span></button><button type="button" data-screen="system"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>시스템 관리</span></button></nav>
+<div class="field-status" aria-label="현장 운영 상태">
+  <p id="controlSummary" class="connection-summary" role="status">로봇 상태 수신 대기</p>
+  <p id="fieldNav" hidden></p>
+  <p id="fieldWarning" role="status" hidden></p>
+</div>
+<div id="screen-drive" class="screen" aria-label="조종"><section class="camera card"><div class="section-top"><span id="deviceConfig">카메라 · 3개 동시 보기</span><button id="cameraToggle" class="text-button" type="button">영상 끄기</button></div><label class="mobile-camera-picker" for="cameraSelect">크게 볼 카메라 <select id="cameraSelect"><option value="top">상단 카메라</option><option value="left_wrist">왼쪽 카메라</option><option value="right_wrist">오른쪽 카메라</option></select></label><div id="cameraBox" class="camera-grid" data-selected-camera="top"><figure class="camera-tile" data-camera="top"><figcaption><strong>상단 카메라</strong><span class="camera-status">영상 대기</span></figcaption><div class="camera-frame"><img id="camera" alt="상단 카메라 실시간 영상" hidden><p class="camera-placeholder">영상 수신 대기</p></div></figure><figure class="camera-tile" data-camera="left_wrist"><figcaption><strong>왼쪽 카메라</strong><span class="camera-status">영상 대기</span></figcaption><div class="camera-frame"><img id="cameraLeft" alt="왼쪽 카메라 실시간 영상" hidden><p class="camera-placeholder">영상 수신 대기</p></div></figure><figure class="camera-tile" data-camera="right_wrist"><figcaption><strong>오른쪽 카메라</strong><span class="camera-status">영상 대기</span></figcaption><div class="camera-frame"><img id="cameraRight" alt="오른쪽 카메라 실시간 영상" hidden><p class="camera-placeholder">영상 수신 대기</p></div></figure></div><p id="cameraError" hidden></p></section>
+<section class="card controls"><div class="section-top"><div><h2>수동 조종</h2></div><button id="arm" class="primary" type="button">조종 시작</button></div><p id="state" class="muted">로봇 상태 확인 중</p><p id="motorState" class="muted small" role="status"></p><div class="drive-grid"><button class="drive" data-dir="turn_left" aria-label="왼쪽 회전">↶<small>좌회전</small></button><button class="drive" data-dir="forward" aria-label="전진">↑<small>전진</small></button><button class="drive" data-dir="turn_right" aria-label="오른쪽 회전">↷<small>우회전</small></button><button class="drive" data-dir="left" aria-label="왼쪽 이동">←<small>왼쪽</small></button><div class="center-dot"><span>●</span><small>이동 방향</small></div><button class="drive" data-dir="right" aria-label="오른쪽 이동">→<small>오른쪽</small></button><div></div><button class="drive" data-dir="back" aria-label="후진">↓<small>후진</small></button><div></div></div><p class="muted small">한 번 눌러 이동 · 다시 눌러 정지 · 다른 버튼으로 부드럽게 전환</p></section>
+<section class="card speed-card"><div class="section-top"><h2>속도</h2><strong id="speedValue">보통</strong></div><label for="speed" class="muted">이동·회전 속도</label><input type="range" id="speed" min="1" max="20" step="1" value="10"><div class="presets"><button data-speed="1">느리게</button><button data-speed="10">보통</button><button data-speed="20">빠르게</button></div><p id="speedDetail" class="muted small"></p><p id="limitNote" class="muted small"></p></section>
+</div>
+<div id="screen-record" class="screen" aria-label="지도 생성 및 관리" hidden>
+  <section class="card work-heading">
+    <h1>지도 생성 및 관리</h1>
+    <ol class="work-steps" id="mappingSteps"><li>로봇 준비</li><li>지도 작성</li><li>저장</li></ol>
+    <p id="mappingState" role="status"></p>
+    <div class="row"><button id="mappingArm" type="button">조종 시작</button><button id="mappingStart" class="primary" type="button">지도 작성 시작</button></div>
+  </section>
+  <section id="mappingWorkspace" class="card map-panel" aria-label="실시간 지도 및 조종">
+    <div class="section-top"><h2>실시간 지도</h2><div class="view-options" aria-label="작업 화면 선택"><button type="button" data-mapping-view="map" aria-pressed="true">지도</button><button type="button" data-mapping-view="both" aria-pressed="false">지도 + 카메라</button></div></div>
+    <div class="mapping-visuals"><div id="mappingView"></div>
+    <div id="mappingCameraView" hidden><select id="mappingCameraSelect" aria-label="지도 작성 카메라"><option value="top">상단</option><option value="left_wrist">왼쪽</option><option value="right_wrist">오른쪽</option></select><img id="mappingCamera" alt="선택한 카메라 실시간 영상" hidden><p id="mappingCameraState" class="muted small"></p></div></div>
+    <div class="mapping-controls" role="group" aria-label="지도 작성 중 조종">
+    <div class="section-top"><div><h2>저속 조종</h2><p class="muted small">한 번 눌러 이동 · 같은 방향을 다시 눌러 정지</p></div><button id="mappingPause" type="button">조종 일시정지</button></div>
+    <div class="mapping-pad" aria-label="이동 방향">
+      <button data-map-dir="turn_left" type="button">↶ 좌회전</button><button data-map-dir="forward" type="button">↑ 전진</button><button data-map-dir="turn_right" type="button">↷ 우회전</button>
+      <button data-map-dir="left" type="button">← 왼쪽</button><button data-map-dir="back" type="button">↓ 후진</button><button data-map-dir="right" type="button">→ 오른쪽</button>
+    </div>
+    <div class="row mapping-actions"><button id="mapSave" class="primary" type="button">지도 저장</button><button id="mappingStop" type="button">지도 작성 종료</button></div>
+    <p id="mappingSaveStatus" class="small" role="status" hidden></p>
+    <button id="navigateSavedMap" type="button" hidden>지도 작성 종료 후 저장 지도로 이동</button>
+    <details class="mapping-speed-options"><summary>조종 속도</summary>
+      <div class="mapping-speed"><label for="mappingSpeed" class="muted">지도 작성 속도</label>
+      <input type="range" id="mappingSpeed" min="1" max="20" step="1" value="10" aria-describedby="mappingSpeedDetail">
+      <p id="mappingSpeedDetail" class="muted small"></p></div>
+    </details>
+    </div>
+  </section>
+  <section class="card"><h2>저장된 지도</h2><button id="reloadMaps" type="button">목록 새로고침</button><div id="mapList"></div>
+    <img id="preview" alt="선택한 지도 미리보기" hidden>
+    <label>지도 표시 이름<input id="mapLabel" maxlength="100" placeholder="예: 연구실 3층"></label>
+    <div class="row"><button id="openNavigation" class="primary" type="button">선택 지도로 이동</button><button id="mapManagementAccess" type="button" hidden>지도 작성·관리 권한 받기</button><button id="saveMapLabel" type="button">이름 변경</button><button id="deleteMap" class="danger" type="button" disabled>지도 삭제</button><button id="exportMap" type="button">지도·경로 내보내기</button></div>
+    <p id="mapManagementHint" class="muted small" role="status"></p>
+  </section>
+</div>
+<div id="screen-autonomy" class="screen" aria-label="자율주행" hidden>
+  <section class="card work-heading"><h1>어디로 이동할까요?</h1>
+    <ol class="work-steps" id="navigationSteps"><li>지도·위치 확인</li><li>목표 선택</li><li>운행</li></ol>
+    <details id="navSetup" open><summary id="navSetupLabel">지도와 운행 방식</summary>
+    <label>운행 방식<select id="mission"><option value="goal">목표로 이동</option><option value="roundtrip">목표 방문 후 복귀</option><option value="route">저장 경로 순회 후 복귀</option><option value="rack">랙 앞 접근</option></select></label><p id="missionHelp" class="muted small"></p>
+    <div id="savedMapSetup"><label>사용할 지도<select id="navigationMap"></select></label><div class="row"><button id="endMappingForNav" type="button" hidden>지도 작성 종료</button><button id="navStart" type="button">선택 지도에서 주행 준비</button></div></div>
+    </details><p id="navigationReady" role="status"></p>
+    <div class="row"><button id="navStop" type="button" hidden>지도 주행 종료</button></div>
+  </section>
+  <section id="navigationWorkspace" class="card map-panel" aria-label="지도와 목적지"><h2>지도에서 목적지 선택</h2><div id="navigationView"></div><p id="selectedGoal" class="muted small">목표를 선택하면 이곳에 표시됩니다.</p>
+    <div id="pathFeedback" hidden><p id="pathStatus" class="muted small" role="status" aria-live="polite">목표를 선택하면 경로를 미리 계산합니다.</p><p id="goalMargin" class="muted small" hidden></p><p id="pathLineLegend" class="muted small" hidden></p></div>
+    <div class="navigation-actions"><p id="missionState" role="status">운행 대기</p><div class="row"><button id="missionStart" class="primary" type="button">운행 시작</button><button id="missionHome" type="button">출발점 복귀</button><button id="missionStop" class="danger" type="button">운행 종료</button></div></div>
+    <div id="pathEditor" hidden>
+      <details class="edit-route"><summary>경로 편집</summary>
+        <div class="row"><button id="pathAdd" type="button" aria-pressed="false">경유점 추가</button><button id="pathUndo" type="button">한 단계 되돌리기</button><button id="pathRefresh" type="button">경로 다시 계산</button></div>
+        <ol id="pathPoints" aria-label="편집 가능한 경유점"></ol>
+      </details>
+      <details id="rackApproach" open>
+        <summary>랙과 접근 방향 지정</summary>
+        <p id="rackFixedDistance" class="muted small">랙 접근 거리: <strong>LiDAR 원점에서 랙 전면까지 35cm 고정</strong></p>
+        <button id="rackPick" type="button" aria-pressed="false">지도에서 랙 표면 지정</button>
+        <button id="rackUseForPickPlace" type="button" disabled>이 목표를 픽 앤 플레이스에 사용</button>
+        <label><input id="rackLoaded" type="checkbox"> 팔레트 파지 완료 · 적재 외곽이 중심 반경 22cm 이내 · 회전 공간 확인</label>
+        <p id="rackHint" class="muted small" role="status">지도에서 랙이 찍힌 점을 누르고 화살표를 랙을 향해 맞추세요.</p>
+      </details>
+    </div>
+  </section>
+  <section class="card mission-actions"><h2>운행 설정</h2>
+    <details class="mission-options" id="missionOptions"><summary>속도·시간·경로 설정</summary>
+      <label>운행 속도<input id="navSpeed" type="range" min="10" max="100" value="50" step="10"><output id="navSpeedLabel">50%</output></label>
+      <label>탐색 반경(m)<input id="radius" type="number" min="1" max="10" value="3" step="0.5"></label>
+      <label>운행 시간 제한(분)<input id="duration" type="number" min="1" max="60" value="5"></label>
+      <label>순회 횟수<input id="cycles" type="number" min="1" max="20" value="1"></label>
+      <div id="routeOptions"><div class="row"><button id="addPoint" type="button">선택 목표 추가</button><button id="clearPoints" type="button">경로 비우기</button></div><ol id="points"></ol><div class="row"><button id="saveRoute" type="button">경로 저장</button><button id="loadRoute" type="button">경로 불러오기</button></div></div>
+    </details>
+  </section>
+  <details class="card" id="navCameraPanel"><summary>로봇 시야</summary><img id="navCamera" alt="주행 중 선택 카메라 영상" hidden><p id="navCameraState" class="muted small"></p></details>
+</div>
+<div id="screen-pick-place" class="screen" aria-label="픽 앤 플레이스" hidden>
+  <section id="rackAlignment" class="card" aria-labelledby="rackDemoTitle">
+    <div id="rackDemoWorkflow">
+    <h2 id="rackDemoTitle">픽 앤 플레이스</h2>
+    <label>저장 지도<select id="rackDemoMap"></select></label>
+    <p id="rackDemoApproach" class="muted small"></p>
+    <button id="rackConfigureApproach" type="button">랙 접근 목표 설정</button>
+    <section aria-labelledby="rackHandoffTitle">
+      <h3 id="rackHandoffTitle">상자 집기부터 랙 이동까지</h3>
+      <p class="muted small">랙 접근 목표를 가져오고 지도 주행을 종료하세요. 팔 작업을 시작한 뒤 상자가 팔레트 위에 놓인 것을 확인하면 팔레트 들기를 요청하세요.</p>
+      <label class="alignment-marker"><input id="pickMotionSetup" type="checkbox"> 로봇과 상자·팔레트를 기록한 시작 위치에 놓았고 팔이 움직이는 공간이 비어 있습니다.</label>
+      <div class="row">
+        <button id="pickMotionAcquire" type="button" disabled>팔 작업 준비</button>
+        <button id="pickMotionStart" class="primary" type="button" disabled>상자 집기 시작</button>
+        <button id="pickMotionConfirm" type="button" hidden disabled>상자 적재 확인 · 팔레트 들기</button>
+        <button id="pickMotionStop" type="button" disabled>팔 작업 정지</button>
+      </div>
+      <p id="pickMotionState" class="muted small" role="status">팔 작업 준비 대기</p>
+      <details id="pickMotionCameraPanel" open>
+        <summary>팔 작업 확인 영상</summary>
+        <label>카메라<select id="pickMotionCameraSelect"><option value="top">전방</option><option value="left_wrist">손목</option></select></label>
+        <div class="camera-frame"><img id="pickMotionCamera" alt="팔 작업 실시간 영상" hidden><p id="pickMotionCameraState" class="muted small"></p></div>
+      </details>
+      <label class="alignment-marker"><input id="rackPalletHeld" type="checkbox" disabled> 팔레트를 들고 안정적으로 멈췄으며 팔·팔레트를 포함한 외곽이 모두 LiDAR 기준 22cm 안에 있습니다.</label>
+      <p class="muted small">팔 작업을 마치면 자율주행 탭에서 같은 지도와 초기 위치를 준비한 뒤 이 화면에서 랙 이동을 시작하세요.</p>
+      <button id="pickMotionNavSetup" type="button" disabled>자율주행 준비 화면 열기</button>
+      <div class="row">
+        <button id="rackHandoffStart" class="primary" type="button" disabled>180° 회전 후 랙까지 이동</button>
+        <button id="rackHandoffStop" type="button" disabled>랙 이동 정지</button>
+      </div>
+      <p id="rackHandoffState" class="muted small" role="status">주행 준비 대기</p>
+    </section>
+    </div>
+    <details id="rackTraining" hidden><summary>교육용 시연 · 가상 정렬과 랙 적재</summary>
+    <h3>랙 적재 순서</h3>
+    <p class="muted small">가상 완료 신호로 집기부터 랙 적재까지 순서를 확인합니다.</p>
+    <label>적재 층<select id="rackDemoFloor">
+      <option value="1">1층</option>
+      <option value="2">2층</option>
+      <option value="3" selected>3층</option>
+    </select></label>
+    <label>시연 조건<select id="rackDemoScenario">
+      <option value="success">정상 완료</option>
+      <option value="grasp">팔레트 파지 실패</option>
+      <option value="marker">정렬 중 마커 유실</option>
+    </select></label>
+    <ol class="rack-demo-steps" id="rackDemoSteps" aria-label="랙 적재 단계">
+      <li>상자 집기 · 팔레트에 담기 <span></span></li>
+      <li>팔레트 재파지 · 들어 올리기 <span></span></li>
+      <li>운반 자세에서 180° 회전 <span></span></li>
+      <li>Nav2로 랙 앞 도착 <span></span></li>
+      <li>ArUco 미세 정렬 <span></span></li>
+      <li><span id="rackDemoTarget">3층 삽입 · 놓기 · 후퇴</span> <span></span></li>
+    </ol>
+    <div class="row">
+      <button id="rackDemoStart" class="primary" type="button">전체 시연 시작</button>
+      <button id="rackDemoStop" type="button" disabled>시연 중지</button>
+    </div>
+    <p id="rackDemoStatus" role="status">시연 대기</p>
+    <h3 id="rackAlignmentTitle">ArUco 미세 정렬</h3>
+    <p class="muted small">가상 마커 오차로 랙 앞 정렬을 시험합니다.</p>
+    <label class="alignment-marker"><input id="alignmentMarker" type="checkbox" checked> 가상 마커 감지</label>
+    <dl class="alignment-errors">
+      <div><dt>회전 오차</dt><dd id="alignmentYaw">—</dd></div>
+      <div><dt>좌우 오차</dt><dd id="alignmentSide">—</dd></div>
+      <div><dt>앞뒤 오차</dt><dd id="alignmentDepth">—</dd></div>
+    </dl>
+    <div class="row">
+      <button id="alignmentStart" type="button" class="primary">가상 정렬 시작</button>
+      <button id="alignmentStop" type="button" disabled>정렬 중지</button>
+      <button id="alignmentReset" type="button">예시 초기화</button>
+    </div>
+    <p id="alignmentStatus" role="status"></p>
+    </details>
+  </section>
+</div>
+<div id="screen-system" class="screen" aria-label="시스템 관리" hidden>
+  <section class="card system-overview"><h1>로봇 상태</h1>
+    <p class="muted small">마지막 상태 수신 <time id="lastStatusTime">수신 전</time></p>
+    <ul id="nativeWarnings" aria-label="현재 로봇 경고" hidden></ul>
+    <details><summary>기기 및 센서 상태</summary><dl id="systemFacts"></dl></details>
+  </section>
+  <section class="card operations-card" aria-labelledby="operationsTitle">
+    <div class="section-top"><h2 id="operationsTitle">최근 장애</h2><button id="operationsRefresh" type="button">새로고침</button></div>
+    <p id="operationsState" role="status">조회 대기</p>
+    <p id="operationsLoss" class="muted small" hidden></p>
+    <ol id="recentFaults"></ol>
+    <a id="operationsExport" href="/api/mobile/operations/export" download="xlerobot-events.json" hidden>PC 분석용 기록 내보내기</a>
+  </section>
+</div><button id="stop" type="button" class="stop"><span>■</span> 정지 · 조종 종료</button><footer>로보시지 공유 제어 엔진 · 연결·제어권 보호 적용<br>센서와 바퀴 상태를 확인한 뒤 조종하세요.</footer></div><p id="message" role="status" aria-live="polite"></p></main><script type="module" src="/mobile/mobile.js?v=field-1"></script></body></html>

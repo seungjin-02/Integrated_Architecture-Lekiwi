@@ -9,7 +9,7 @@ lekiwi_base_controller_node:
     kinematics_frame_y: -0.010776931094
     kinematics_frame_yaw: 2.094379865161
 
-    # 속도 제한. 2026-10-22 사용자 요청은 0.3 m/s · 90°/s (텔레오퍼레이션)였지만, 바퀴 상한
+    # 바퀴 속도 제한으로부터 각 축의 최대 속도를 계산한다.
     # max_wheel_speed [rad/s] = 드라이버 speed_tick_limit 3000 (= 3000 / 651.8986…, STS3215 · LeRobot 상한)에서
     # 축 하나만 최대로 줘도 바퀴 상한 안에 드는 가장 큰 값으로 둔다 (ValidateBaseControllerParameters):
     # 직선 ≤ 4.6019 × 0.05 = 0.2301 m/s, 회전 ≤ 4.6019 × 0.05 / (0.13647 + 0.0132) = 1.5376 rad/s.

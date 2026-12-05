@@ -1,4 +1,4 @@
-// 센서: IMU · odom(+ 원점으로) · 모터 표 (SPEC §11-5)
+// 센서: IMU · odom(+ 원점으로) · 모터 표
 
 import { DASH, badge, degrees, esc, fixed, isNum, put, putHtml, readout, refs } from '../format.js';
 

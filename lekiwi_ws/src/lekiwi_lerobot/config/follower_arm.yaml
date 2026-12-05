@@ -1,7 +1,7 @@
 lekiwi_follower_arm_node:
   ros__parameters:
     # 보정 파일: <calibration_dir>/<robot_id>.json (lerobot이 만든 것)
-    # robot_id는 비우면 호스트 이름이다 (lekiwi04 → lekiwi04.json). launch 인자 robot_id를 주면 그것이 이긴다.
+    # robot_id는 비우면 호스트 이름이다. launch 인자 robot_id를 주면 그것이 이긴다.
     # 숫자처럼 보이는 이름은 따옴표로 쓴다 ('04')
     robot_id: ''
     calibration_dir: ~/.cache/huggingface/lerobot/calibration/robots/lekiwi

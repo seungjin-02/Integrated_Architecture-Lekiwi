@@ -647,8 +647,7 @@ bool LekiwiMotorDriverNode::EnableWheelTorque(std::string & message)
     if (state.mode != sts3215::kModeVelocity) {
       // 새 킷 · 교체한 모터는 공장값인 위치 모드(0)다. LeRobot LeKiwi.configure 처럼 속도 모드로 바꾼다.
       // 토크가 꺼진 바퀴만 바꾸고, 아래에서 속도 0을 먼저 쓴 뒤 토크를 켜므로 바뀌는 순간 돌지 않는다.
-      // Operating_Mode는 EEPROM이라 저장하는 동안 서보가 ACK · 읽기에 답하지 않는다 (2026-11-01 lekiwi07: 값은 바뀌었는데
-      // 바로 읽기가 10 ms 제한을 넘겨 시도마다 바퀴 하나씩 거절). ACK 대신 다시 읽은 값으로 판단하고 잠시 기다린다.
+      // EEPROM 쓰기 직후 ACK가 지연될 수 있으므로 모드를 다시 읽어 확인한다.
       // 바퀴 3개 × 200 ms < 베이스 컨트롤러의 토크 서비스 대기(1 s).
       constexpr auto kModeSwitchTimeout = std::chrono::milliseconds(200);
       constexpr auto kModeReadbackInterval = std::chrono::milliseconds(5);

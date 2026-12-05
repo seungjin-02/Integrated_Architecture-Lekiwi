@@ -199,7 +199,7 @@ def test_follower_skips_a_missing_arm_profile_with_a_log_line(bringup, tmp_path)
 def test_follower_loads_the_arm_profile_after_the_robot_profile_and_before_robot_id(bringup, tmp_path):
 	share_dir, python = install_follower(bringup, tmp_path)
 	arm_profile = tmp_path / 'arm_profile.yaml'
-	arm_profile.write_text('lekiwi_follower_arm_node:\n  ros__parameters:\n    robot_id: lekiwi01\n')
+	arm_profile.write_text('lekiwi_follower_arm_node:\n  ros__parameters:\n    robot_id: sample-arm\n')
 	bringup.ARM_PROFILE = str(arm_profile)
 	actions = run(bringup, lerobot_python=str(python))
 	assert parameters(nodes(actions)['lekiwi_follower_arm_node']) == [
@@ -228,7 +228,7 @@ def test_arm_profile_wins_over_robot_profile_and_robot_id_argument_wins_over_bot
 	robot_profile = tmp_path / 'robot_profile.yaml'
 	robot_profile.write_text(follower_section(robot_id='hand', rest_pose_ticks=[1, 2, 3, 4, 5, 6], max_step_deg=8.0))
 	arm_profile = tmp_path / 'arm_profile.yaml'
-	arm_profile.write_text(follower_section(robot_id='lekiwi01', rest_pose_ticks=[2054, 891, 3110, 2787, 2292, 2014]))
+	arm_profile.write_text(follower_section(robot_id='sample-arm', rest_pose_ticks=[2000, 1000, 3000, 2500, 2100, 1900]))
 	bringup.ARM_PROFILE = str(arm_profile)
 
 	def effective(**arguments):
@@ -243,7 +243,7 @@ def test_arm_profile_wins_over_robot_profile_and_robot_id_argument_wins_over_bot
 		return read_follower_parameters(files)
 
 	assert effective() == {
-		'robot_id': 'lekiwi01', 'rest_pose_ticks': [2054, 891, 3110, 2787, 2292, 2014],
+		'robot_id': 'sample-arm', 'rest_pose_ticks': [2000, 1000, 3000, 2500, 2100, 1900],
 		'max_step_deg': 8.0, 'rate_hz': 30.0}
 	assert effective(robot_id='04')['robot_id'] == '04'
 
@@ -389,7 +389,7 @@ def test_launch_description_declares_arguments():
 	assert ''.join(part.text for part in defaults['use_zmq_host']) == 'true'
 	assert ''.join(part.text for part in defaults['zmq_cmd_port']) == '5555'
 	assert ''.join(part.text for part in defaults['zmq_obs_port']) == '5556'
-	# 계정 이름을 박지 않고 홈 기준으로 찾는다 (lekiwi04: /home/roboseasy/lerobot060_venv/bin/python)
+	# 계정 이름을 박지 않고 홈 기준으로 찾는다
 	assert module.LEROBOT_PYTHON == os.path.join(
 		os.path.expanduser('~'), 'lerobot060_venv', 'bin', 'python')
 

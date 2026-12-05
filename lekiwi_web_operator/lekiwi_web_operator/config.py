@@ -123,13 +123,10 @@ SPEED_LEVELS: Final[tuple[tuple[float, float], ...]] = (   # (선속도 m/s, 회
 	(0.06, 0.35), (0.07, 0.41), (0.08, 0.46), (0.09, 0.52), (0.10, 0.58),
 	(0.11, 0.64), (0.12, 0.70), (0.13, 0.75), (0.14, 0.81), (0.15, 0.87),
 	(0.16, 0.93), (0.17, 0.99), (0.18, 1.04), (0.19, 1.10), (0.20, 1.16),
-	# 조작 화면 패드만 (2026-10-22 사용자 결정 0.23 m/s · 88°/s): 회전을 조금 더 빨리 올려 0.23 에서 1.53 rad/s
 	(0.21, 1.28), (0.22, 1.41), (0.23, 1.53),
 )
 START_LEVEL: Final[int] = 5                  # 0.06 m/s. 지도 작성 권장 속도 (README 7장). 두 패드 모두
 # 패드마다 상한 (베이스 상한과 따로, 둘 중 낮은 쪽): (앞뒤 [m/s], 옆 [m/s], 회전 [rad/s]).
-# 2026-10-22 베이스 컨트롤러 상한을 0.23 m/s · 1.53 rad/s 로 올렸다. 조작 화면 패드 ('drive') 는 그만큼 (단계 22),
-# 지도 작성 패드 ('mapping') 는 전 베이스 상한(0.11 · 옆 0.10 · 0.75)보다 빠르게 몰지 않는다 (단계 10).
 # teleop 메시지에 pad 가 없으면 'mapping' 이다 (낮은 쪽)
 DRIVE_MAX_LINEAR: Final[float] = 0.11        # [m/s] 'mapping' 패드
 DRIVE_MAX_LINEAR_Y: Final[float] = 0.10      # [m/s] 옆 방향 (전 max_linear_y)
@@ -192,12 +189,7 @@ PROCESS_LOG_LINES: Final[int] = 500          # 프로세스마다 남기는 로�
 SAVE_MAP_TIMEOUT: Final[float] = 120.0       # [s] save_map.sh 전체 제한
 
 # ── 자동 주행 맵 생성 (explore.py) ───────────────────────
-# 몸 모양 (base_footprint, +x 정면). lekiwi_description URDF 의 visual 메시를 lekiwi04 의 접은(웅크린)
-# 자세로 순운동학 계산 (2026-10-20, LeRobot 보정 0° = 기록 범위 가운데: pan −26.3 · lift −69.5 ·
-# elbow +105.7 · wrist_flex +49.2 · roll +104.4°; URDF 의 shoulder_lift 부호를 LeRobot 과 반대로 본
-# 경우만 눈으로 본 '약 10 cm' 와 맞았다): 몸체 정면 x 0.109 m, 앞바퀴 0.126 m, 몸체 반지름 0.180 m.
-# 접은 팔 끝 x 0.212 m (몸체 정면에서 10.3 cm), 팔이 나온 부분 y −0.003..+0.093 m · 높이 z 0.156..0.301 m,
-# 중심에서 가장 먼 점 0.217 m. 라이다 스캔 면은 z 0.025 m 라 팔 높이의 물체는 보지 못한다
+# 접은 팔과 차체가 차지하는 범위. LiDAR 높이 밖의 물체는 스캔에 잡히지 않을 수 있다.
 EXPLORE_BODY_RADIUS: Final[float] = 0.19       # [m] 몸체 · 바퀴 원 (0.180 + 1 cm)
 EXPLORE_ARM_REACH: Final[float] = 0.22         # [m] 중심 → 접은 팔 끝 (x, 0.212 + 8 mm)
 EXPLORE_ARM_HALF_WIDTH: Final[float] = 0.10    # [m] 접은 팔 좌우 반폭 (y −0.003..+0.093 을 대칭으로 덮는다)
