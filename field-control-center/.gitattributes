@@ -1,0 +1,4 @@
+# Reviewed source/asset bytes are used in the native hook and release digests.
+src/** -text
+demos/** -text
+sources.tsv text eol=lf

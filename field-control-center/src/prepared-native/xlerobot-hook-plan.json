@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "fingerprints": {
+    "lekiwi_web_operator/http_server.py": "40d03969f6d95ca8354c099d37fef3bf82571e4d73ce6280f6924156525c25b7",
+    "lekiwi_web_operator/robot.py": "8b0fd7e037077146ea1ec72b660eecf7a83804800fef74aa96ea48c810333fb3",
+    "lekiwi_web_operator/robot_api.py": "0e7880c38c53dad73076a7cc631b2dbf1514b0ab17e78abd4877c1cccfe1c616",
+    "lekiwi_web_operator/__main__.py": "992d16c036f904052b0c16d911d68f06bebbe3972a2577c507efd71dc16d9141",
+    "lekiwi_web_operator/processes.py": "c786e2c0209d80d5afcb9d7f0d6721c0121405c62194a423ac911f0c23ace502",
+    "lekiwi_web_operator/ros_node.py": "5aa24710c908467b733ef355d2ba2f0314c15d82c0ca3a6449c69eea91339591",
+    "lekiwi_web_operator/hub.py": "108f4c6f999ed11b0eff76cd8f2a70abc9dba011cad76e69430b286c49efddda",
+    "lekiwi_web_operator/system_info.py": "428ab783875d973fe4738bfa55508168a029191bdbaa4ae9f997f84969b82361"
+  },
+  "modified_native_files": [
+    "lekiwi_web_operator/__main__.py",
+    "lekiwi_web_operator/hub.py",
+    "lekiwi_web_operator/processes.py",
+    "lekiwi_web_operator/robot.py",
+    "lekiwi_web_operator/ros_node.py",
+    "lekiwi_web_operator/system_info.py"
+  ],
+  "integration": "python3 -m xlerobot_web_operator --native-source <this-copy>",
+  "scope": "Pinned native engine files used by the control center"
+}

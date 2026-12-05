@@ -2,6 +2,22 @@
 
 로보시지 Native 엔진 하나와 웹 서버 하나를 로보시지 UI·XLeRobot 모바일 UI가 공유합니다.
 
+## 현장 제어센터 실행과 데모
+
+휴대폰에서 지도 작성·저장, Nav2 목표 설정, 팔레트 파지 후 랙 접근을 시험할 수 있습니다. PC에서는 제어센터에서 내보낸 운영 이벤트 파일을 열어 요청과 결과를 대조할 수 있습니다. 운영 이벤트 저장은 기본으로 꺼져 있습니다.
+
+저장소 최상위에서 다음 명령을 실행하면 `build/field/`에 제어센터와 두 개의 오프라인 데모가 만들어집니다. 조립에는 Python 3.10 이상, 검증 스크립트에는 Python 3.11 이상이 필요합니다. 출력 경로는 새 디렉터리를 지정하세요.
+
+```bash
+python field-control-center/materialize.py build/field
+```
+
+- 휴대폰용 가상 제어센터는 `build/field/xlerobot-field-control-center-demo.html`을 브라우저로 엽니다.
+- PC용 기록 조회 화면은 `build/field/xlerobot-operations-offline.html`을 엽니다.
+- 로봇 환경 설정과 로컬 검증 명령은 [현장 제어센터 사용법](field-control-center/src/README.md)에 있습니다. 명령은 생성된 `build/field/xlerobot-field-control-center/`에서 실행합니다.
+
+## 저장소 구성
+
 | 폴더 | 역할 |
 |---|---|
 | `lekiwi_web_operator/lekiwi_web_operator/` | 원본 제어 엔진·API·안전 정책 |
