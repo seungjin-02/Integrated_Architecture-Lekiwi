@@ -17,7 +17,7 @@ async function selectMode(next) {
   document.getElementById("app").hidden = isLive;
   document.getElementById("demoBanner").hidden = isLive;
   document.getElementById("modeNote").textContent = isLive
-    ? "실제 수집 원본 · CORE 미연결"
+    ? "저장된 운영 기록"
     : "합성 Alert 13개 · 실제 평가 결과 아님";
   if (isLive) {
     live.activate();

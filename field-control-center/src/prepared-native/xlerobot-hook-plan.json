@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "fingerprints": {
+    "lekiwi_web_operator/__main__.py": "b9516924952eddff034366c6f83d5f6ea4d0b551dbcb0122baec440de3924746",
+    "lekiwi_web_operator/follower_calibration.py": "e938b3a854b3b9a80ee12ad4835a881c952aae177c577538ea866effc5813628",
+    "lekiwi_web_operator/http_server.py": "a24539116132611dd0c27ac013e7f3dc26d5cb24dc4715db8ff30f018ecae117",
+    "lekiwi_web_operator/hub.py": "b3f0e465f471693e6445e592c11a82ace2e0c865c32e7f515c9b7cc8b609fd90",
+    "lekiwi_web_operator/pick_motion_proxy.py": "89fb901acb39d617800cb7d954e55ed61b31bebfef63d67619fb068511cf2fef",
+    "lekiwi_web_operator/processes.py": "948aef06e0f04910d708985226648e253d4928037bb02f373d193b6e04079566",
+    "lekiwi_web_operator/robot.py": "604057ecd449c5fff56f99ba1cddb90a1988b69e684bb979e6e309d164b378b1",
+    "lekiwi_web_operator/robot_api.py": "0e7880c38c53dad73076a7cc631b2dbf1514b0ab17e78abd4877c1cccfe1c616",
+    "lekiwi_web_operator/ros_node.py": "4662b537c7e3ac4c425f24f8b897f903134611468008bc92e1b2c3087cadf18c",
+    "lekiwi_web_operator/system_info.py": "cb34b810479d45ae87343fd0a4ea1a84ffa34ec002616f95bb76aa9d09e96ec2"
+  }
+}

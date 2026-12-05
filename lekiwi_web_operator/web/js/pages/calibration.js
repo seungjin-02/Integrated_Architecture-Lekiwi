@@ -51,7 +51,7 @@ const SIDES = {
 		about: '르키위 팔. 보정 파일은 로봇의 ~/.cache/huggingface/lerobot/calibration/robots/lekiwi/ 에 있습니다.',
 		api: '/api/calibration/follower',
 		idKey: 'robot_id',
-		placeholder: 'lekiwi05',
+		placeholder: '로봇 ID',
 		isStartNewOnly: true,   // 서버: 있는 이름은 409 (리더 에이전트는 .bak 으로 남기고 새로 쓴다)
 		startNote: '보정하는 동안 로봇 기능(카메라 · 바퀴 · 라이다)이 꺼집니다. 끝내면 다시 켭니다.',
 		startQuestion: '팔로워를 새로 보정할까요?',

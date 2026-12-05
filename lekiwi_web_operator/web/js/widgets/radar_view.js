@@ -1,4 +1,4 @@
-// 로봇 중심 레이더: base_footprint 스캔 점, 위쪽이 로봇 앞(+x), 0.5 m 고리 (SPEC §11)
+// 로봇 중심 레이더: base_footprint 스캔 점, 위쪽이 로봇 앞(+x), 0.5 m 고리
 
 import { drawRobot, observeCanvas, themeColors } from './canvas.js';
 

@@ -144,8 +144,6 @@ class DefaultModelTest(unittest.TestCase):
         self.assertAlmostEqual(ground_xyz[2] + base_xyz[2], 0.075384)
 
     def test_imu_rotation_is_nominal_ninety_degrees(self):
-        # 2026-09-23 user-selected mount angle; older hand-tilt observations only
-        # establish approximate direction and are not absolute yaw calibration.
         # Forward lift adds +base X gravity and rotates about -base Y.
         # Left lift adds +base Y gravity and rotates about +base X.
         _, matrix = origin(self.hardware.find("joint[@name='imu_joint']"))

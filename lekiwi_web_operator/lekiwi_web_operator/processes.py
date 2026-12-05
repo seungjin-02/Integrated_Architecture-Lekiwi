@@ -42,7 +42,7 @@ SAVED_MAP_PATTERN: Final[re.Pattern[str]] = re.compile(r'Nav2에서 사용할 �
 LOG_FLUSH_PERIOD: Final[float] = 0.2       # [s] 로그 줄을 이만큼 묶어 보낸다
 EXTERNAL_SCAN_PERIOD: Final[float] = 1.0   # [s] 외부 프로세스 찾기 주기
 # [s] 필요해 보이지 않아도 이만큼마다 한 번은 훑는다: 노드가 죽고 launch 만 남은 것(Ctrl+Z 등)은
-# 핵심 노드가 안 보여서 그대로면 '꺼짐'으로 보인다 (2026-10-19 lekiwi04 에서 실제로 있었다)
+# 핵심 노드가 안 보여서 그대로면 '꺼짐'으로 보인다
 IDLE_EXTERNAL_SCAN_PERIOD: Final[float] = 10.0
 EMPTY_LAUNCH_DETAIL: Final[str] = (
 	'터미널에서 켠 launch 가 남아 있지만 노드가 보이지 않습니다 '

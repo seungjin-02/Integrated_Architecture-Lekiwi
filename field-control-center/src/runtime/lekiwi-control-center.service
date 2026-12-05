@@ -1,0 +1,15 @@
+[Unit]
+Description=LeKiwi control center
+After=network.target
+
+[Service]
+WorkingDirectory=%h/lekiwi-control-center
+EnvironmentFile=%h/.config/lekiwi/control-center.env
+ExecStart=/bin/bash %h/lekiwi-control-center/runtime/start.sh
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

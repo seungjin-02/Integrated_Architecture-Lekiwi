@@ -1,7 +1,7 @@
-# Normalize extension text, preserve pinned upstream blobs exactly.
+# Normalize project text and retain vendor file line endings.
 * text=auto eol=lf
 
-# Imported source is byte-for-byte evidence; retain its original whitespace.
+# Keep existing line endings for vendored packages.
 lekiwi_ws/src/lekiwi*/** -text -whitespace
 lekiwi_ws/src/docs/** -text -whitespace
 lekiwi_ws/README.md -text -whitespace

@@ -144,7 +144,6 @@ class TestCombinedKeySpeedProfile(unittest.TestCase):
 			CombinedKeySpeedProfile(0.03, 0.75, self.clock)
 
 	def test_default_tool_cap_keeps_the_old_top_speed(self):
-		# 베이스 상한 0.23 m/s · 1.53 rad/s (2026-10-22) 아래에서도 기본 최고는 예전과 같은 0.10 m/s 단계다
 		profile = CombinedKeySpeedProfile(
 			min(0.23, DEFAULT_MAX_LINEAR), min(1.53, DEFAULT_MAX_ANGULAR), self.clock)
 		self.assertEqual(profile.LEVELS[profile.max_level], (0.10, 0.58))

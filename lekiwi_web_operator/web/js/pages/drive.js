@@ -1,5 +1,5 @@
 // 조작: 전방 카메라 크게 · 손목 작게(바꾸기) · 레이더 · 조작 패드 · 텔레오퍼레이션 (팔) · 지금 보내는 속도
-// (SPEC §11-2). 회전은 °/s 로 보인다 (상태 · 단계는 rad/s)
+// 회전은 °/s 로 보인다 (상태 · 단계는 rad/s)
 
 import { createArmTeleop } from '../arm_teleop.js';
 import { DASH, degrees, fixed, put, readout, refs } from '../format.js';

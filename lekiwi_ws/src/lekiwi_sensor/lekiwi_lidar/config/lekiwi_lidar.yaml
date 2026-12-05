@@ -1,8 +1,7 @@
 lekiwi_lidar_node:
   ros__parameters:
     # YDLIDAR Tmini Plus 연결 (LeKiwi 표준: Pi USB, CP2102 USB-UART)
-    # launch 인자 port가 이 값을 덮어쓴다. 고정 경로를 쓰려면
-    # /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0
+    # 재연결 후에도 같은 장치를 쓰려면 port에 /dev/serial/by-id/의 장치 링크를 지정한다.
     port: /dev/ttyUSB0
     baudrate: 230400
     frame_id: lidar_link
@@ -27,7 +26,7 @@ lekiwi_lidar_node:
     fixed_resolution: true      # 회전마다 같은 개수의 배열로 낸다
 
     # 방향. reversion은 180도 회전, inverted는 SDK 스캔 각도 부호 반전이다.
-    # 2026-09-22 하부 역장착(lidar_link roll=π) 상태에서 정지 방향을 확인한 조합이다. 장비별 검증이 필요하다.
+    # 하부 역장착(lidar_link roll=π) 기준이다. 장착 방향을 바꾸면 센서 전방을 다시 확인한다.
     reversion: false
     inverted: true
 

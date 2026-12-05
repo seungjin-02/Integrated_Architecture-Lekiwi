@@ -1,4 +1,4 @@
-// 웹 오퍼레이터 화면의 뼈대: 상단 바 · 화면 전환 · 토스트 · 확인 창 · 여러 화면이 쓰는 명령 (SPEC §11)
+// 웹 오퍼레이터 화면의 뼈대: 상단 바 · 화면 전환 · 토스트 · 확인 창 · 여러 화면이 쓰는 명령
 
 import { Connection } from './connection.js';
 import { badge, isExploring, isOn, putHtml } from './format.js';
@@ -102,7 +102,7 @@ function blockReason() {
 
 /**
  * 기능(launch) 시작 · 끄기를 지금 못 하는 이유. 할 수 있으면 null.
- * 서버가 최종 판단하고, 여기서는 누르기 전에 이유를 보여 준다 (SPEC §8 의존 규칙).
+ * 서버가 최종 판단하고, 여기서는 누르기 전에 이유를 보여 준다.
  */
 function processBlock(name, action) {
 	const reason = blockReason();

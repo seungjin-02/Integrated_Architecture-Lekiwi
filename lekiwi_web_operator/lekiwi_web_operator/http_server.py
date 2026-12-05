@@ -74,7 +74,7 @@ def is_allowed_host(host: str | None) -> bool:
 
 	인터넷 DNS 이름은 공격 사이트가 로봇 IP 로 바꿔 가리킬 수 있다 (DNS rebinding: 같은 출처로
 	보여 Origin 검사를 지난다). *.local 은 인터넷 DNS 로 줄 수 없으므로, SD 이미지를 복제해
-	이름이 겹쳐 avahi 가 바꾼 'lekiwi04-2.local' 같은 이름도 받는다.
+	이름이 겹쳐 avahi 가 바꾼 'robot-2.local' 같은 이름도 받는다.
 	"""
 	if host is None:
 		return True  # Host 를 보내지 않는 도구 (브라우저는 늘 보낸다)

@@ -20,12 +20,6 @@ export function createRawEvents(
   };
   const mast = element("header", undefined, "mast");
   mast.append(element("div", "XLeRobot 로그 운영 시스템", "identity"));
-  const connection = element("div", undefined, "mast-right");
-  connection.append(
-    element("span", "로컬 원본", "environment"),
-    element("span", "CORE 미연결", "small"),
-  );
-  mast.append(connection);
   const main = element("main", undefined, "dashboard raw-monitor");
   const head = element("header", undefined, "workspace-head");
   const title = element("div");

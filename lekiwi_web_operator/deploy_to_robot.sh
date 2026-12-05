@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# PC → 로봇으로 웹 오퍼레이터를 복사한다 (dev/ · tests/ · docs/ · .omc/ 는 보내지 않는다).
+# PC → 로봇으로 웹 오퍼레이터를 복사한다 (dev/ · tests/ · docs/ 는 보내지 않는다).
 #
 # 사용법: ./deploy_to_robot.sh <사용자@호스트>
-#   예) ./deploy_to_robot.sh roboseasy@lekiwi04.local
+#   예) ./deploy_to_robot.sh operator@robot.local
 # 로봇의 ~/lekiwi_web_operator/ 를 이 폴더와 똑같이 맞춘다 (rsync --delete).
 set -eo pipefail
 
 usage() {
-	echo '사용법: ./deploy_to_robot.sh <사용자@호스트>   예) ./deploy_to_robot.sh roboseasy@lekiwi04.local'
+	echo '사용법: ./deploy_to_robot.sh <사용자@호스트>   예) ./deploy_to_robot.sh operator@robot.local'
 }
 # 대상은 꼭 적는다. rsync 옵션 · 원격 경로로 읽히지 않게 [사용자@]호스트 모양만 받는다
 if (( $# != 1 )) || [[ "$1" == -* || ! "$1" =~ ^([A-Za-z0-9._-]+@)?[A-Za-z0-9.-]+$ ]]; then
@@ -18,7 +18,6 @@ TARGET="$1"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 # 원격 경로는 원격 홈 기준이다 (= ~/lekiwi_web_operator/)
-# .omc 는 에이전트 도구의 작업 상태 폴더, docs · TechnicalSpecification.md 는 내부 기획 · 위험 기록이다. 로봇에 올라가면 이미지에 실린다
 # (rsync 는 제외한 것을 로봇에서 지우지 않는다: 이미 올라간 것은 손으로 지운다)
 rsync -a --delete --exclude dev --exclude tests --exclude __pycache__ --exclude .pytest_cache \
 	--exclude .omc --exclude pytest.ini --exclude docs --exclude TechnicalSpecification.md "$SCRIPT_DIR/" "$TARGET:lekiwi_web_operator/"

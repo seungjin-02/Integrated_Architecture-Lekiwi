@@ -1,5 +1,5 @@
 // 네트워크: 호스트 · 인터페이스 · 와이파이 · 유선 상태, 와이파이 검색 · 연결, AP 모드 켜기 · 끄기 · 이름 바꾸기
-// (SPEC §11-6, docs/ap_mode_spec.md 5장). 로봇이 움직일 수 있는 동안의 거절은 서버가 판정하고 화면은 그 이유만 보인다.
+// 로봇이 움직일 수 있는 동안의 거절은 서버가 판정하고 화면은 그 이유만 보인다.
 
 import { DASH, badge, esc, isNum, put, putHtml, readout, refs } from '../format.js';
 

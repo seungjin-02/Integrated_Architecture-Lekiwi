@@ -272,7 +272,7 @@ class ArmConverter:
 		homing_offsets: 관절 이름 → 보정 homing_offset (부호 있는 tick).
 		limits: 관절 이름 → 보정 범위의 LeRobot 단위 (낮은 값, 높은 값).
 		units_per_degree: 관절 이름 → 모터 축 1°에 해당하는 LeRobot 단위.
-			몸 관절은 1, 그리퍼는 100 / (보정 범위 각도) (lekiwi04는 약 0.70).
+			몸 관절은 1, 그리퍼는 100 / (보정 범위 각도).
 	"""
 
 	def __init__(self, calibration_path: Path) -> None:
@@ -409,7 +409,7 @@ class FollowerController:
 	  바꿔 쓴다 (units_per_degree).
 
 	램프 명령은 늘 잰 자세와 보정 범위 사이에 있다. 그래서 팔이 범위 밖에서
-	시작해도 (lekiwi04 접은 자세의 팔꿈치 105.7° > 97.2°) 한 번에 튀지 않고
+	시작해도 한 번에 튀지 않고
 	범위 안으로 들어온다.
 
 	Attributes:
@@ -534,10 +534,9 @@ class FollowerController:
 		Args:
 			now: 지금 시각 [s].
 			follower: 팔로워 잰 자세 (모든 관절).
-			rest: 접은 자세 [LeRobot 단위]. 보정 범위로 자른다 (lekiwi04 접은
-				팔꿈치 105.7°는 범위 끝 97.2°에서 멈춘다). 접은 자세가 범위 밖이고 관절이
+			rest: 접은 자세 [LeRobot 단위]. 보정 범위로 자른다. 접은 자세가 범위 밖이고 관절이
 				이미 그쪽 범위 밖에 있으면 (실물로 접혀 있다) 그 자리를 목표로 둔다:
-				범위 끝까지 8° 펴지 않는다 (토크를 끄면 어차피 처진다).
+				
 		"""
 		self.halt('', is_error=False)
 		self._rest_target = {}

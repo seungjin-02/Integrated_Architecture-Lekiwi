@@ -1,4 +1,4 @@
-// 대시보드: 경고 · 기능 켜고 끄기 · 모터 · 센서 수신 · 시스템 · 로봇 · 노드를 한눈에 (SPEC §11-1)
+// 대시보드: 경고 · 기능 켜고 끄기 · 모터 · 센서 수신 · 시스템 · 로봇 · 노드를 한눈에
 
 import {
 	DASH, badge, duration, esc, fixed, isNum, isOn, processBadge, put, putHtml, readout, refs,

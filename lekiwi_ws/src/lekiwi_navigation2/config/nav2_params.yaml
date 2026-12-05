@@ -220,7 +220,7 @@ global_costmap:
       global_frame: map
       robot_base_frame: base_footprint
       # [s] 활성화할 때 map → base_footprint를 기다리는 시간. RViz에서 초기 위치를 찍어야 생기므로 넉넉히 둔다
-      # (기본 60 s에 못 찍으면 planner_server 활성화가 실패한다. 2026-10-18 lekiwi04).
+      # (기본 60 s에 못 찍으면 planner_server 활성화가 실패한다.).
       initial_transform_timeout: 600.0
       resolution: 0.05
       robot_radius: 0.22

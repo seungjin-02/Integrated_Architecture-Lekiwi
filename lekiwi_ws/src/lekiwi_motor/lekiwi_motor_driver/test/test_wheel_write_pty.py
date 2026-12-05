@@ -231,7 +231,7 @@ def test_enable_switches_position_mode_wheel_to_velocity_mode(ros_node, bus):
 
 
 def test_enable_switches_every_wheel_while_eeprom_write_delays_replies(ros_node, bus):
-	# lekiwi07 (2026-11-01): 모드는 바뀌는데 EEPROM 저장 중이라 ACK · 바로 읽기가 늦어 시도마다 바퀴 하나씩 거절됐다
+	# 모드 변경 직후 서보 응답이 지연되는 경우.
 	for motor_id in WHEEL_IDS:
 		bus.set_register(motor_id, ADDR_MODE, 0)
 	bus.set_eeprom_write_time(0.05)

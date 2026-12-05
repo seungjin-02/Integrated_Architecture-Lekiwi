@@ -1,4 +1,4 @@
-// 게이트웨이 연결: WebSocket 자동 재연결 · heartbeat · 채널 구독 · 카메라 프레임 · REST (SPEC §3 · §4)
+// 게이트웨이 연결: WebSocket 자동 재연결 · heartbeat · 채널 구독 · 카메라 프레임 · REST
 
 const HEARTBEAT_MS = 500;
 const RETRY_FIRST_MS = 500;
@@ -8,7 +8,7 @@ const RETRY_MAX_MS = 5000;
 const SILENCE_MS = 3000;
 const CAMERAS = { 1: 'front', 2: 'wrist' };
 const LINK_ERROR = '서버에 연결할 수 없습니다. 로봇 전원과 네트워크를 확인하세요';
-// 성공하면 서버가 모든 화면에 이벤트로 알리는 명령 (SPEC §7-15): 결과 토스트까지 띄우면 두 번 보인다
+// 성공하면 서버가 모든 화면에 이벤트로 알리는 명령: 결과 토스트까지 띄우면 두 번 보인다
 const EVENT_PATHS = new Set([
 	'/api/control/acquire', '/api/control/release', '/api/motor/power', '/api/estop',
 	'/api/process/start', '/api/process/stop', '/api/map/save',
